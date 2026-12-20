@@ -1,0 +1,15 @@
+dependencies {
+    minecraft libs.minecraft264
+    implementation libs.fabricLoader264
+    implementation libs.fabricApi264
+}
+sourceSets {
+    main {
+        java.srcDirs += project(':common').sourceSets.main.java.srcDirs
+        resources.srcDirs += project(':common').sourceSets.main.resources.srcDirs
+    }
+}
+loom {
+    splitEnvironmentSourceSets()
+}
+base.archivesName = "YetAnotherBingo-TeamChest-mc26.4"

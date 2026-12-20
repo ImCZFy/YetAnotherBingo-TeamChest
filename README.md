@@ -11,7 +11,7 @@ English | [简体中文](README_zh-CN.md)
 
 A Fabric mod for [Yet Another Bingo](https://modrinth.com/mod/yet-another-minecraft-bingo) that adds shared team chests, team teleport, and optional Bingo item-scoring integration.
 
-This branch targets Minecraft 26.1, 26.2, and 26.3. The modules use Yet Another Bingo API 2.10.0, 2.11.0, and 2.14.0 respectively.
+This branch targets Minecraft 26.1, 26.2, 26.3, and 26.4. The modules use Yet Another Bingo API 2.10.0, 2.11.0, 2.14.0, and 3.0.0 respectively.
 
 ## Features
 
@@ -66,9 +66,10 @@ count_team_chest_items = true
 - Minecraft 26.1 with Yet Another Bingo API 2.10.0
 - Minecraft 26.2 with Yet Another Bingo API 2.11.0
 - Minecraft 26.3 with Yet Another Bingo 2.14.0 or newer (API 2.14.0)
+- Minecraft 26.4 or 26.4.1 with Yet Another Bingo 3.0.0 or newer (API 3.0.0)
 - Java 25
-- Fabric Loader 0.15.0 or newer for 26.1, 0.19.3 or newer for 26.2, 0.19.5 or newer for 26.3
-- Fabric API (0.161.0+26.3 for the 26.3 build)
+- Fabric Loader 0.15.0 or newer for 26.1, 0.19.3 or newer for 26.2, 0.19.5 or newer for 26.3, 0.20.0 or newer for 26.4
+- Fabric API (0.161.0+26.3 or newer for the 26.3 build, 0.169.4+26.4 or newer for the 26.4 build)
 
 ## Installation
 
@@ -85,13 +86,13 @@ Clients may also install this mod for the keybind and localization.
 On Windows, this repository path may contain `&`, so use the fixed Gradle wrapper:
 
 ```powershell
-.\gradlew.bat :mc26.1:build :mc26.2:build :mc26.3:build
+.\gradlew.bat :mc26.1:build :mc26.2:build :mc26.3:build :mc26.4:build
 ```
 
-To build only Minecraft 26.3 on macOS or Linux:
+To build only Minecraft 26.4 on macOS or Linux:
 
 ```sh
-bash gradlew :mc26.3:build
+bash gradlew :mc26.4:build
 ```
 
 The jar is written to:

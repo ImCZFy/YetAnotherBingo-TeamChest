@@ -18,6 +18,7 @@ jobs:
       build_261: ${{ steps.detect.outputs.build_261 }}
       build_262: ${{ steps.detect.outputs.build_262 }}
       build_263: ${{ steps.detect.outputs.build_263 }}
+      build_264: ${{ steps.detect.outputs.build_264 }}
       any: ${{ steps.detect.outputs.any }}
 
     steps:
@@ -53,6 +54,11 @@ jobs:
           build_261=false
           build_262=false
           build_263=false
+          build_264=false
+          bumped_261=false
+          bumped_262=false
+          bumped_263=false
+          bumped_264=false
 
           if echo "$changed" | grep -Eq '^(common/|gradle/|build\.gradle$|settings\.gradle$|gradlew(\.bat)?$|\.github/workflows/build-and-release\.yml$)'; then
             shared=true
@@ -62,12 +68,19 @@ jobs:
             gradle_props_diff="$(git diff -U0 "$base" "$GITHUB_SHA" -- gradle.properties || true)"
             if echo "$gradle_props_diff" | grep -Eq '^[+-]mod_version_26_1='; then
               build_261=true
+              bumped_261=true
             fi
             if echo "$gradle_props_diff" | grep -Eq '^[+-]mod_version_26_2='; then
               build_262=true
+              bumped_262=true
             fi
             if echo "$gradle_props_diff" | grep -Eq '^[+-]mod_version_26_3='; then
               build_263=true
+              bumped_263=true
+            fi
+            if echo "$gradle_props_diff" | grep -Eq '^[+-]mod_version_26_4='; then
+              build_264=true
+              bumped_264=true
             fi
             if echo "$gradle_props_diff" | grep -Eq '^[+-](maven_group|archives_base_name)=|^[+-]org\.gradle\.'; then
               shared=true
@@ -86,14 +99,28 @@ jobs:
             build_263=true
           fi
 
+          if echo "$changed" | grep -Eq '^mc26\.4/'; then
+            build_264=true
+          fi
+
           if [[ "$shared" == "true" ]]; then
             build_261=true
             build_262=true
             build_263=true
+            build_264=true
+          fi
+
+          # A release tag publishes only the modules whose version changed since the previous tag,
+          # even when shared build files changed. Branch pushes still build every affected module.
+          if [[ "$REF_TYPE" == "tag" && "$bumped_261$bumped_262$bumped_263$bumped_264" == *true* ]]; then
+            build_261=$bumped_261
+            build_262=$bumped_262
+            build_263=$bumped_263
+            build_264=$bumped_264
           fi
 
           any=false
-          if [[ "$build_261" == "true" || "$build_262" == "true" || "$build_263" == "true" ]]; then
+          if [[ "$build_261" == "true" || "$build_262" == "true" || "$build_263" == "true" || "$build_264" == "true" ]]; then
             any=true
           fi
 
@@ -101,6 +128,7 @@ jobs:
             echo "build_261=$build_261"
             echo "build_262=$build_262"
             echo "build_263=$build_263"
+            echo "build_264=$build_264"
             echo "any=$any"
           } >> "$GITHUB_OUTPUT"
 
@@ -203,6 +231,39 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  build-mc26-4:
+    name: Build MC 26.4 jar
+    needs: changes
+    if: needs.changes.outputs.build_264 == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew :mc26.4:build
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc26.4-jar
+          path: build/libs/*mc26.4*.jar
+          if-no-files-found: error
+          retention-days: 14
+
   release:
     name: Publish release
     needs:
@@ -210,6 +271,7 @@ jobs:
       - build-mc26-1
       - build-mc26-2
       - build-mc26-3
+      - build-mc26-4
     if: always() && github.ref_type == 'tag' && needs.changes.outputs.any == 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
 

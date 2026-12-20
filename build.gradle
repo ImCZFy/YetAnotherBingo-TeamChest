@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17.11' apply false
+    id 'net.fabricmc.fabric-loom' version '1.20.2' apply false
     id "com.modrinth.minotaur" version "2.+" apply false
 }
 
@@ -16,6 +16,8 @@ subprojects {
         version = project.mod_version_26_2
     } else if (project.name == "mc26.3") {
         version = project.mod_version_26_3
+    } else if (project.name == "mc26.4") {
+        version = project.mod_version_26_4
     } else {
         version = project.findProperty("mod_version_26_2") ?: "0.0.0"
     }
@@ -45,11 +47,11 @@ subprojects {
     if (project.name != 'common') {
         apply plugin: 'net.fabricmc.fabric-loom'
 
-        def bingoApiVersion = ["mc26.1": "2.10.0", "mc26.2": "2.11.0", "mc26.3": "2.14.0"][project.name]
-        def minecraftDependency = ["mc26.1": ">=26.1", "mc26.2": ">=26.2", "mc26.3": ">=26.3 <26.4"][project.name]
-        def fabricLoaderDependency = ["mc26.1": ">=0.15.0", "mc26.2": ">=0.19.3", "mc26.3": ">=0.19.5"][project.name]
-        def fabricApiDependency = project.name == "mc26.3" ? ">=0.161.0+26.3" : "*"
-        def bingoDependency = project.name == "mc26.3" ? ">=2.14.0" : "*"
+        def bingoApiVersion = ["mc26.1": "2.10.0", "mc26.2": "2.11.0", "mc26.3": "2.14.0", "mc26.4": "3.0.0"][project.name]
+        def minecraftDependency = ["mc26.1": ">=26.1", "mc26.2": ">=26.2", "mc26.3": ">=26.3 <26.4", "mc26.4": ">=26.4 <26.5"][project.name]
+        def fabricLoaderDependency = ["mc26.1": ">=0.15.0", "mc26.2": ">=0.19.3", "mc26.3": ">=0.19.5", "mc26.4": ">=0.20.0"][project.name]
+        def fabricApiDependency = ["mc26.3": ">=0.161.0+26.3", "mc26.4": ">=0.169.4+26.4"][project.name] ?: "*"
+        def bingoDependency = ["mc26.3": ">=2.14.0", "mc26.4": ">=3.0.0"][project.name] ?: "*"
 
         dependencies {
             implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24"
@@ -92,7 +94,7 @@ subprojects {
                 versionNumber = "${project.version}-${project.name}"
                 versionType = "release"
                 uploadFile = uploadTask
-                gameVersions = [project.name.replace("mc", "")]
+                gameVersions = ["mc26.4": ["26.4", "26.4.1"]][project.name] ?: [project.name.replace("mc", "")]
                 loaders = ["fabric"]
                 dependencies {
                     required.project "fabric-api"

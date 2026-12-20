@@ -11,7 +11,7 @@
 
 这是一个用于 [Yet Another Bingo](https://modrinth.com/mod/yet-another-minecraft-bingo) 的 Fabric 模组，提供队伍共享箱、队伍传送，以及可选的 Bingo 物品判定集成。
 
-当前分支面向 Minecraft 26.1、26.2 和 26.3，对应模块分别使用 Yet Another Bingo API 2.10.0、2.11.0 和 2.14.0。
+当前分支面向 Minecraft 26.1、26.2、26.3 和 26.4，对应模块分别使用 Yet Another Bingo API 2.10.0、2.11.0、2.14.0 和 3.0.0。
 
 ## 功能
 
@@ -66,9 +66,10 @@ count_team_chest_items = true
 - Minecraft 26.1 与 Yet Another Bingo API 2.10.0
 - Minecraft 26.2 与 Yet Another Bingo API 2.11.0
 - Minecraft 26.3 与 Yet Another Bingo 2.14.0 或更新版本（API 2.14.0）
+- Minecraft 26.4 或 26.4.1 与 Yet Another Bingo 3.0.0 或更新版本（API 3.0.0）
 - Java 25
-- Fabric Loader：26.1 需要 0.15.0 或更新版本，26.2 需要 0.19.3 或更新版本，26.3 需要 0.19.5 或更新版本
-- Fabric API（26.3 构建使用 0.161.0+26.3）
+- Fabric Loader：26.1 需要 0.15.0 或更新版本，26.2 需要 0.19.3 或更新版本，26.3 需要 0.19.5 或更新版本，26.4 需要 0.20.0 或更新版本
+- Fabric API（26.3 构建需要 0.161.0+26.3 或更新版本，26.4 构建需要 0.169.4+26.4 或更新版本）
 
 ## 安装
 
@@ -85,13 +86,13 @@ count_team_chest_items = true
 Windows 下仓库路径可能包含 `&`，请使用已经修复的 Gradle wrapper：
 
 ```powershell
-.\gradlew.bat :mc26.1:build :mc26.2:build :mc26.3:build
+.\gradlew.bat :mc26.1:build :mc26.2:build :mc26.3:build :mc26.4:build
 ```
 
-在 macOS 或 Linux 下仅构建 Minecraft 26.3：
+在 macOS 或 Linux 下仅构建 Minecraft 26.4：
 
 ```sh
-bash gradlew :mc26.3:build
+bash gradlew :mc26.4:build
 ```
 
 构建产物会输出到：
